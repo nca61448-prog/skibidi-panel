@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>skibidi 2.0</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    font-family:Arial;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* เอฟเฟกต์ไหล */
+@keyframes glowMove{
+    0%{background-position:0%;}
+    100%{background-position:200%;}
+}
+
+/* PANEL */
+.panel{
+    width:320px;
+    padding:20px;
+    border-radius:20px;
+    background:linear-gradient(90deg, black, red, black);
+    background-size:200%;
+    animation:glowMove 3s linear infinite;
+    box-shadow:0 0 25px red;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:22px;
+    margin-bottom:20px;
+    color:#ff2b2b;
+}
+
+/* INPUT */
+input[type=text], input[type=password]{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:2px solid red;
+    background:black;
+    color:white;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:red;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 15px red;
+}
+
+/* MENU */
+.menu{
+    display:none;
+}
+
+.option{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+}
+
+/* 🔥 TOAST แจ้งเตือน */
+.toast{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:linear-gradient(90deg, black, red);
+    padding:10px 20px;
+    border-radius:12px;
+    font-size:14px;
+    opacity:0;
+    transition:0.4s;
+    box-shadow:0 0 15px red;
+}
+
+/* แสดง */
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="panel" id="loginPanel">
+    <div class="title">SKIBIDI 2.0</div>
+
+    <input type="text" id="user" placeholder="USER">
+    <input type="password" id="pass" placeholder="PASS">
+
+    <button class="btn" onclick="login()">LOGIN</button>
+</div>
+
+<!-- MENU -->
+<div class="panel menu" id="menuPanel">
+    <div class="title">SKIBIDIOD</div>
+
+    <div class="option">
+        <span>ดูดหัว 70%</span>
+        <input type="checkbox" onclick="beep(); showToast('เปิดดูดหัวแล้ว')">
+    </div>
+
+    <div class="option">
+        <span>ล็อคหัว 60%</span>
+        <input type="checkbox" onclick="beep(); showToast('เปิดล็อคหัวแล้ว')">
+    </div>
+
+    <button class="btn" onclick="startGame()">START GAME</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script>
+
+// 🔐 LOGIN
+function login(){
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(user === "skibidi" && pass === "2567"){
+        document.getElementById("loginPanel").style.display = "none";
+        document.getElementById("menuPanel").style.display = "block";
+        showToast("เข้าสู่ระบบสำเร็จ!");
+    }else{
+        showToast("รหัสไม่ถูกต้อง!");
+    }
+}
+
+// 🔊 เสียงติ๊ด
+function beep(){
+    try{
+        let ctx = new (window.AudioContext || window.webkitAudioContext)();
+        let osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(800, ctx.currentTime);
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(()=>osc.stop(),100);
+    }catch(e){}
+}
+
+// 🔥 TOAST FUNCTION (แก้ปัญหาไม่ขึ้น)
+function showToast(msg){
+    let toast = document.getElementById("toast");
+    toast.innerText = msg;
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+        toast.classList.remove("show");
+    },2000);
+}
+
+// 🎮 START GAME
+function startGame(){
+    showToast("บันทึกข้อมูลแล้ว...");
+
+    setTimeout(()=>{
+        showToast("เข้าเกมสำเร็จ!");
+    },1500);
+}
+
+</script>
+
+</body>
+</html>
